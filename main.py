@@ -15,10 +15,11 @@ def home():
     return {"message": "Backend Running Successfully"}
 
 
-@app.post("/questions")
-async def questions(req: Request):
+@app.post("/generate")
+async def generate(req: Request):
     data = await req.json()
     prompt = data["prompt"]
+
     response = client.chat.completions.create(
         model="llama-3.1-8b-instant",
         messages=[
@@ -28,6 +29,7 @@ async def questions(req: Request):
             }
         ]
     )
+
     return {
-        "response": response.choices[0].message.content
+        "answer": response.choices[0].message.content
     }
